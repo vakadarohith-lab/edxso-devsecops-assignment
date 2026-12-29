@@ -62,4 +62,3 @@ The load-test output is recorded in `docs/phase5-load-test-evidence.md` and `loa
 The `X-User-ID` demo header is not real authentication. The prototype uses account counters and job state rather than a full append-only credit ledger. Stale-job reconciliation is a manual command in this demo and should be scheduled with audit logging in production. Prometheus alert rules are provisioned, but notification delivery needs an alert receiver. The database runtime role is restricted, but RLS is off and app credentials can read both tables. Dependency/image scan results must be reviewed before claims are made.
 
 Compose publishes the Nginx edge, Prometheus, and Grafana only on `127.0.0.1`; the API is private to Compose. Do not expose this demo to the internet or a shared network: anyone who can call the API can choose an `X-User-ID` and access that demo identity's account or jobs. `.dockerignore` excludes the local `.env` from the Docker build context.
-

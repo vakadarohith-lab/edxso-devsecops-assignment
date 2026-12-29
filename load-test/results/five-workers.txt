@@ -1,0 +1,61 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: /scripts/generate.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 50 max VUs, 1m0s max duration (incl. graceful stop):
+              * concurrent_submitters: 1 iterations for each of 50 VUs (maxDuration: 30s, gracefulStop: 30s)
+
+
+running (0m01.0s), 37/50 VUs, 13 complete and 0 interrupted iterations
+concurrent_submitters   [  26% ] 50 VUs  01.0s/30s  13/50 iters, 1 per VU
+
+running (0m02.0s), 27/50 VUs, 23 complete and 0 interrupted iterations
+concurrent_submitters   [  46% ] 50 VUs  02.0s/30s  23/50 iters, 1 per VU
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate==1' rate=100.00%
+
+    http_req_failed
+    ✓ 'rate==0' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 50      21.388555/s
+    checks_succeeded...: 100.00% 50 out of 50
+    checks_failed......: 0.00%   0 out of 50
+
+    ✓ job accepted
+
+    HTTP
+    http_req_duration..............: avg=1.62s min=265.38ms med=2.01s max=2.32s p(90)=2.25s p(95)=2.28s
+      { expected_response:true }...: avg=1.62s min=265.38ms med=2.01s max=2.32s p(90)=2.25s p(95)=2.28s
+    http_req_failed................: 0.00% 0 out of 50
+    http_reqs......................: 50    21.388555/s
+
+    EXECUTION
+    iteration_duration.............: avg=1.62s min=267.58ms med=2.02s max=2.33s p(90)=2.25s p(95)=2.29s
+    iterations.....................: 50    21.388555/s
+    vus............................: 27    min=27      max=37
+    vus_max........................: 50    min=50      max=50
+
+    NETWORK
+    data_received..................: 18 kB 7.8 kB/s
+    data_sent......................: 13 kB 5.6 kB/s
+
+
+
+
+running (0m02.3s), 00/50 VUs, 50 complete and 0 interrupted iterations
+concurrent_submitters ✓ [ 100% ] 50 VUs  02.3s/30s  50/50 iters, 1 per VU

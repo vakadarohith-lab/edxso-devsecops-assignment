@@ -1,0 +1,43 @@
+groups:
+  - name: studio-alerts
+    rules:
+      - alert: FrontendPointsToLocalhost
+        expr: frontend_config_valid == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations: {summary: "Frontend API base points to localhost; remote Generate clicks will fail", runbook: "docs/runbook.md"}
+      - alert: APIUnavailable
+        expr: up{job="studio-api"} == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations: {summary: "Studio API scrape is failing", runbook: "docs/runbook.md"}
+      - alert: ElevatedAPIErrorRate
+        expr: sum(rate(http_requests_total{status=~"5.."}[5m])) / clamp_min(sum(rate(http_requests_total[5m])), 0.001) > 0.05
+        for: 2m
+        labels: {severity: warning}
+        annotations: {summary: "More than 5% of API requests are failing"}
+      - alert: QueueBacklog
+        expr: generation_queue_depth > 10
+        for: 2m
+        labels: {severity: warning}
+        annotations: {summary: "Generation queue is growing; inspect worker health"}
+      - alert: NoGenerationWorkers
+        expr: generation_worker_count < 1
+        for: 1m
+        labels: {severity: critical}
+        annotations: {summary: "No worker is registered for the generation queue"}
+      - alert: GenerationFailures
+        expr: generation_job_failures_recent > 0
+        for: 1m
+        labels: {severity: warning}
+        annotations: {summary: "Generation job failure observed"}
+      - alert: RepeatedAuthorizationFailures
+        expr: sum(increase(http_requests_total{status=~"401|403"}[5m])) > 10
+        for: 1m
+        labels: {severity: warning, category: security}
+        annotations: {summary: "More than 10 unauthorized API responses in five minutes"}
+      - alert: AbnormalAPIRequestVolume
+        expr: sum(rate(http_requests_total{route=~"/api/.*"}[1m])) > 5
+        for: 1m
+        labels: {severity: warning, category: security}
+        annotations: {summary: "API request rate exceeded five requests per second"}

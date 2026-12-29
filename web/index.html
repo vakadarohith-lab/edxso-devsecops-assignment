@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Generation Queue Demo</title>
+  <style>
+    :root { color-scheme: light; font: 16px/1.5 system-ui, sans-serif; }
+    body { max-width: 760px; margin: 2rem auto; padding: 0 1rem; background: #f6f8fb; color: #172132; }
+    main { background: white; border: 1px solid #dbe3ec; border-radius: 12px; padding: 1.5rem; }
+    h1 { margin-top: 0; font-size: 1.7rem; }
+    label { display: block; font-weight: 600; margin-top: 1rem; }
+    input[type=text], textarea { display: block; width: 100%; box-sizing: border-box; padding: .7rem; border: 1px solid #aab7c7; border-radius: 6px; font: inherit; }
+    textarea { min-height: 90px; }
+    button { margin-top: 1rem; padding: .7rem 1rem; border: 0; border-radius: 6px; background: #165dc4; color: white; font: inherit; font-weight: 650; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: wait; }
+    .muted { color: #526071; font-size: .92rem; }
+    .status { margin-top: 1.5rem; padding: 1rem; border-radius: 6px; background: #eef4fb; white-space: pre-wrap; }
+    code { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Generation Queue Demo</h1>
+  <p class="muted">A local, fictional demo for the EDXSO assignment. The user field is a test identity, not real authentication.</p>
+  <form id="generation-form">
+    <label for="user">Synthetic user ID</label>
+    <input id="user" type="text" maxlength="128" value="demo-user" required>
+    <label for="prompt">Product prompt</label>
+    <textarea id="prompt" maxlength="500" required>Fictional school stationery product video</textarea>
+    <label><input id="fail" type="checkbox"> Simulate a worker failure</label>
+    <button id="submit" type="submit">Create generation job</button>
+  </form>
+  <section class="status" aria-live="polite" id="status">Ready.</section>
+  <p class="muted" id="credits"></p>
+</main>
+<script>
+  const form = document.getElementById('generation-form');
+  const statusBox = document.getElementById('status');
+  const credits = document.getElementById('credits');
+  const submit = document.getElementById('submit');
+  const userInput = document.getElementById('user');
+  let apiBase = '/api';
+  const headers = () => ({'X-User-ID': userInput.value.trim()});
+  async function refreshCredits() {
+    const response = await fetch(`${apiBase}/account`, {headers: headers()});
+    if (!response.ok) throw new Error('Could not read demo credits');
+    const account = await response.json();
+    credits.textContent = `Credits available: ${account.available_credits} · reserved: ${account.reserved_credits}`;
+  }
+  async function poll(jobId, userId) {
+    const response = await fetch(`${apiBase}/jobs/${encodeURIComponent(jobId)}`, {headers: {'X-User-ID': userId}});
+    if (!response.ok) throw new Error(`Job status request failed (${response.status})`);
+    const job = await response.json();
+    statusBox.textContent = `Job ${job.id}\nStatus: ${job.status}${job.error_code ? `\nError: ${job.error_code}` : ''}`;
+    await refreshCredits();
+    if (job.status === 'queued' || job.status === 'running') {
+      window.setTimeout(() => poll(jobId, userId).catch(showError), 1500);
+    } else {
+      submit.disabled = false;
+    }
+  }
+  function showError(error) { statusBox.textContent = error.message; submit.disabled = false; }
+  form.addEventListener('submit', async event => {
+    event.preventDefault(); submit.disabled = true;
+    const userId = userInput.value.trim();
+    statusBox.textContent = 'Submitting job…';
+    try {
+      const response = await fetch(`${apiBase}/generate`, {
+        method: 'POST',
+        headers: {...headers(), 'Content-Type': 'application/json', 'Idempotency-Key': crypto.randomUUID()},
+        body: JSON.stringify({prompt: document.getElementById('prompt').value, simulate_failure: document.getElementById('fail').checked})
+      });
+      if (!response.ok) throw new Error(`Job submission failed (${response.status}): ${await response.text()}`);
+      const job = await response.json();
+      await poll(job.job_id, userId);
+    } catch (error) { showError(error); }
+  });
+  userInput.addEventListener('change', () => refreshCredits().catch(showError));
+  fetch('/api/client-config').then(response => response.json()).then(config => {
+    apiBase = config.api_base;
+    return refreshCredits();
+  }).catch(showError);
+</script>
+</body>
+</html>
