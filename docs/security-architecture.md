@@ -18,7 +18,7 @@ flowchart TB
 | Job records | IDOR / cross-user read | Query scopes by both job ID and demo user ID | Same job requested as a different user returns 404 |
 | Credits | Retry double-charge / failure charge | Idempotency key and transactional reservation; release on worker failure | Repeated key returns same job; before/after account balance |
 | API capacity | Automated high-rate submission or scraping | Local Nginx IP rate limit, queue-depth and volume alerts; production WAF remains proposed | Bounded 50-request scrape: 29 HTTP 429 responses; k6 load report |
-| Source and dependencies | Secret/dependency exposure | Gitleaks, pip-audit, Bandit and Trivy checks | Local scan results; first hosted workflow run pending |
+| Source and dependencies | Secret/dependency exposure | Gitleaks, pip-audit, Bandit and Trivy checks | Local scan results and passing hosted security run 2 |
 | Proprietary prompts / logic | Bundle or network disclosure | Keep generation logic in worker/API; do not put secrets in frontend | Static frontend and public config review in Phase 6 report |
 
 ## Visual risk assessment

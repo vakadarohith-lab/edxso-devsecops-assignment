@@ -55,7 +55,7 @@ If a worker crashes or an enqueue acknowledgement is lost, run `docker compose r
 
 ## Assignment evidence still to capture
 
-The load-test output is recorded in `docs/phase5-load-test-evidence.md` and `load-test/results/`. The live Grafana dashboard and a firing localhost alert are captured in `screenshots/` and described in `docs/phase3-evidence.md`; local security checks and retests are in `docs/phase4-security-evidence.md` and `docs/phase6-security-test-report.md`. The first GitHub CI run remains pending until publication. See `docs/submission-checklist.md` for the remaining handoff. Do not include credentials or real personal data in the public repository.
+The load-test output is recorded in `docs/phase5-load-test-evidence.md` and `load-test/results/`. The live Grafana dashboard and a firing localhost alert are captured in `screenshots/` and described in `docs/phase3-evidence.md`; local security checks and retests are in `docs/phase4-security-evidence.md` and `docs/phase6-security-test-report.md`. The first hosted CI run failed at action setup; the corrected [second run](https://github.com/vakadarohith-lab/edxso-devsecops-assignment/actions/runs/52483262736) passed. See `docs/submission-checklist.md` for the remaining handoff. Do not include credentials or real personal data in the public repository.
 
 ## Known limitations
 

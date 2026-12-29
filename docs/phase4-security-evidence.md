@@ -18,6 +18,6 @@ Scope: this repository, its locally built images, and fictional requests to `127
 
 ## Remaining release checks
 
-The GitHub Actions workflow includes pip-audit, Bandit, Trivy image scanning and Gitleaks. It cannot produce a workflow run until the user publishes the repository. Local Trivy and Gitleaks scans passed with the scopes stated above. A Docker Scout scan was also attempted, but that separate tool required a Docker ID login. Review the first CI run and any later advisory changes before accepting a release.
+The GitHub Actions workflow includes pip-audit, Bandit, Trivy image scanning and Gitleaks. The first hosted run failed during action setup because of an invalid Trivy Action tag; the corrected second run passed. Local Trivy and Gitleaks scans passed with the scopes stated above. A Docker Scout scan was also attempted, but that separate tool required a Docker ID login. Review later advisory changes before accepting a release.
 
 Real authentication, a rate limit or WAF, and external browser smoke checks remain necessary before any internet-facing deployment. The demo's `X-User-ID` header can impersonate an account; localhost binding only reduces reachability on this machine.

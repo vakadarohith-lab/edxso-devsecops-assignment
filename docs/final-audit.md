@@ -2,7 +2,7 @@
 
 ## Verdict
 
-The local assignment package is substantially prepared and the demo runs, but the whole assignment is **not yet completed or submitted**. The public repository, its first hosted CI result, candidate review, and Google Form submission remain outstanding. This prototype must stay on localhost because demo identity is caller chosen. “Passed” below means the stated local check passed; it does not mean production readiness.
+The assignment package is published at `https://github.com/vakadarohith-lab/edxso-devsecops-assignment`, and its second hosted security CI run passed. The first run failed during setup because the Trivy Action tag was invalid; the workflow was corrected to `v0.36.0`. The whole hand-in is **not yet completed**: candidate review and Google Form submission remain outstanding. This prototype must stay on localhost because demo identity is caller chosen. “Passed” below means the stated check passed; it does not mean production readiness.
 
 | Assignment area | Status | Evidence and remaining limit |
 |---|---|---|
@@ -12,8 +12,8 @@ The local assignment package is substantially prepared and the demo runs, but th
 | 4. 50-user load comparison | Passed for tested local scope | One versus five workers: all 100 submissions were accepted and all 100 jobs succeeded. Batch completion fell from 61.77 to 15.62 seconds, while submission p95 rose from 0.94 to 2.29 seconds. The run was a single 50-user burst per configuration against the internal API, before the later edge and metrics changes. See `phase5-load-test-evidence.md` and raw k6 output. |
 | 5. Incident postmortem | Prepared | The fictional localhost incident has a two-page A4 PDF, Markdown source, timeline, impact limits, cause, detection, recovery, and follow-up actions. The rendered pages were visually checked. |
 | 6. Product-security assessment | Prepared with open high risks | Attack surface, frontend/network review, bounded scraping test, trust-boundary diagrams, and 13-finding register are present. Rate limiting and a restricted Postgres role were retested. F-01 caller-chosen identity and F-11 missing database row isolation remain open. A managed WAF, bot challenge, and real account system are not implemented. See `findings.md` and `phase6-security-test-report.md`. |
-| 7. Scanning and security operations | Local checks passed; hosted run pending | A clean Python 3.12 container ran `pip-audit -r requirements.txt` with no known vulnerabilities and `bandit -r app -ll -q` successfully. Trivy 0.77.0 with its 29 December database reported zero fixed high/critical findings in the rebuilt API and patched Nginx edge images; this filter excludes lower-severity and unfixed issues. GitHub Actions is configured for these checks and Gitleaks, but has no hosted run until publication. A runbook and two security alert rules are present. |
-| Visuals and hand-in | Package prepared; hand-in pending | Architecture/security diagrams use editable Mermaid. Dashboard and firing-alert PNGs were visually inspected. The Google Form requests a public assignment link and personal fields. Its required role list did not include “DevOps Engineer Intern” when checked; HR clarification is needed before choosing a role. No form response has been sent. |
+| 7. Scanning and security operations | Local and hosted checks passed | A clean Python 3.12 container ran `pip-audit -r requirements.txt` with no known vulnerabilities and `bandit -r app -ll -q` successfully. Trivy 0.77.0 with its 29 December database reported zero fixed high/critical findings in the rebuilt API and patched Nginx edge images; this filter excludes lower-severity and unfixed issues. [Hosted security run 2](https://github.com/vakadarohith-lab/edxso-devsecops-assignment/actions/runs/52483262736) passed the dependency, Bandit, both image, and Gitleaks steps. A runbook and two security alert rules are present. |
+| Visuals and hand-in | Package published; form pending | Architecture/security diagrams use editable Mermaid. Dashboard and firing-alert PNGs were visually inspected. The Google Form now lists “DevOps Engineer Intern”; it also requests the public assignment link and personal fields. No form response has been sent at this audit update. |
 
 ## Last local checks
 
@@ -25,8 +25,7 @@ The local assignment package is substantially prepared and the demo runs, but th
 
 ## Remaining hand-in sequence
 
-1. The candidate reviews the source and evidence, reruns key checks personally, and updates `ai-use-disclosure.md` with their independent verification.
-2. Publish the reviewed repository publicly, verify access while signed out, and inspect the first GitHub Actions run. Fix any failures before submitting.
-3. Ask EDXSO HR which role to select because the form has no DevOps choice. Enter the candidate's own phone and hybrid-work answer, submit the public URL through the form, and retain the confirmation.
+1. The candidate reviews the source and evidence, reruns key checks personally, and updates `ai-use-disclosure.md` only with verification actually performed.
+2. Enter the candidate's own name, application email, phone and hybrid-work answer. Select the now-visible “DevOps Engineer Intern” role, submit the public repository URL through the form, and retain the confirmation.
 
 The assignment email's 72-hour window from about 01:01 IST on 29 December places the stated deadline at about **01:01 IST on 1 January 2027**. Confirm against the original email if the organization provides a different cutoff.

@@ -1,6 +1,6 @@
 # Security checks and release decisions
 
-The GitHub Actions workflow runs on pushes and pull requests. It currently installs `pip-audit` and Bandit, audits pinned Python requirements, scans Python source at medium/high severity, builds both API and edge images, scans fixed high/critical vulnerabilities in both with Trivy, and runs Gitleaks. Each step returns a failing status when its configured check fails; no deployment job is included. The first hosted run is pending repository publication.
+The GitHub Actions workflow runs on pushes and pull requests. It installs `pip-audit` and Bandit, audits pinned Python requirements, scans Python source at medium/high severity, builds both API and edge images, scans fixed high/critical vulnerabilities in both with Trivy, and runs Gitleaks. Each step returns a failing status when its configured check fails; no deployment job is included. Hosted run 1 failed during action setup because `aquasecurity/trivy-action@0.28.0` was unavailable. The tag was corrected to `v0.36.0`; [run 2](https://github.com/vakadarohith-lab/edxso-devsecops-assignment/actions/runs/52483262736) passed all checks.
 
 | Result | Decision for this local assessment |
 |---|---|
