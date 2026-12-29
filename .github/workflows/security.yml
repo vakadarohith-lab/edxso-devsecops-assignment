@@ -14,7 +14,7 @@ jobs:
       - run: bandit -r app -ll
       - run: docker build -t edxso-demo:${{ github.sha }} .
       - run: docker build -t edxso-edge:${{ github.sha }} ./edge
-      - uses: aquasecurity/trivy-action@0.28.0
+      - uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: edxso-demo:${{ github.sha }}
           format: table
@@ -24,10 +24,11 @@ jobs:
       - uses: gitleaks/gitleaks-action@v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - uses: aquasecurity/trivy-action@0.28.0
+      - uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: edxso-edge:${{ github.sha }}
           format: table
           exit-code: '1'
           ignore-unfixed: true
           severity: CRITICAL,HIGH
+
